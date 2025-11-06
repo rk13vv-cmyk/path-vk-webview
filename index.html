@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>Path • VK WebView</title>
+  <meta name="theme-color" content="#0f1a17">
+  <style>
+    :root{--bg:#0f1a17;--card:#11221e;--ink:#e8f7f2;--muted:#9bc7b9;--accent:#eecb94}
+    *{box-sizing:border-box} html,body{height:100%}
+    body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Inter,Roboto,Arial;background:var(--bg);color:var(--ink)}
+    .wrap{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:24px}
+    .card{width:min(940px,100%);background:var(--card);border-radius:20px;padding:20px;border:1px solid rgba(255,255,255,.06);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+    .row{display:grid;gap:16px} @media (min-width:860px){.row{grid-template-columns:1fr 1.2fr}}
+    h1{margin:0 0 8px;font-size:24px} p{margin:0 0 12px;color:var(--muted)}
+    .btn{display:inline-flex;gap:10px;align-items:center;padding:12px 16px;border-radius:12px;color:#0c1714;background:#c0f1de;border:none;cursor:pointer;font-weight:600;text-decoration:none}
+    .meta{opacity:.7;font-size:12px;margin-top:8px}
+    iframe{width:100%;height:70svh;border:0;border-radius:16px;background:#0b1613}
+    .logo{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+    .logo img{width:28px;height:28px;border-radius:7px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <main class="card">
+      <div class="row">
+        <section>
+          <div class="logo"><img src="https://path-vk-webview.vercel.app/icon.png" alt="Path"><strong>Path — пространство осознанной жизни</strong></div>
+          <h1>WebView-демо для VK</h1>
+          <p>Справа — iframe с твоим контентом (например, Тильда).</p>
+          <a class="btn" href="#" onclick="reloadFrame()">Перезагрузить</a>
+          <div class="meta">Источник: <code id="srcTxt">https://project17408656.tilda.ws</code></div>
+        </section>
+        <section>
+          <iframe id="embed" src="https://project17408656.tilda.ws" allow="autoplay; clipboard-write; fullscreen; geolocation"></iframe>
+        </section>
+      </div>
+    </main>
+  </div>
+<script>
+  function reloadFrame(){
+    const f=document.getElementById('embed');
+    const u=new URL(f.src);
+    u.searchParams.set('v', Date.now().toString().slice(-6));
+    f.src=u.toString();
+    document.getElementById('srcTxt').textContent=u.toString();
+  }
+</script>
+</body>
+</html>
